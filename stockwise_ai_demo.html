@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How StockWise Works - Fundamental and Sector Analysis</title>
+    <meta name="description" content="Learn how to use StockWise for fundamental analysis, beginner stock market education and Indian sector analysis with prompts for the AI application of your choice.">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+                         Roboto, Helvetica, Arial, sans-serif;
+            color: #172033;
+            background: #ffffff;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: min(1120px, 92%);
+            margin: 0 auto;
+        }
+
+        /* Header */
+
+        header {
+            border-bottom: 1px solid #e9edf3;
+            background: #ffffff;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav {
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 750;
+            letter-spacing: -0.6px;
+        }
+
+        .logo span {
+            color: #2563eb;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 26px;
+            font-size: 14px;
+            color: #536071;
+        }
+
+        .nav-links a:hover {
+            color: #2563eb;
+        }
+
+        .download-small {
+            background: #2563eb;
+            color: white !important;
+            padding: 9px 17px;
+            border-radius: 7px;
+            font-weight: 600;
+        }
+
+        /* Hero */
+
+        .hero {
+            padding: 90px 0 85px;
+            background: linear-gradient(180deg, #f7faff 0%, #ffffff 100%);
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            background: #eaf2ff;
+            color: #2563eb;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 6px 12px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(40px, 6vw, 64px);
+            line-height: 1.08;
+            letter-spacing: -2.5px;
+            margin-bottom: 24px;
+            color: #111827;
+        }
+
+        .hero h1 span {
+            color: #2563eb;
+        }
+
+        .hero p {
+            font-size: 19px;
+            color: #5b6676;
+            max-width: 720px;
+            margin-bottom: 32px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 13px 22px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 650;
+            transition: 0.2s ease;
+        }
+
+        .btn-primary {
+            background: #2563eb;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: white;
+            border: 1px solid #d8dee8;
+            color: #273449;
+        }
+
+        .btn-secondary:hover {
+            border-color: #2563eb;
+            color: #2563eb;
+        }
+
+        /* Problem */
+
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-light {
+            background: #f8fafc;
+        }
+
+        .section-heading {
+            max-width: 720px;
+            margin-bottom: 45px;
+        }
+
+        .section-heading h2 {
+            font-size: 34px;
+            line-height: 1.2;
+            letter-spacing: -1px;
+            margin-bottom: 14px;
+            color: #111827;
+        }
+
+        .section-heading p {
+            color: #657184;
+            font-size: 17px;
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #e5e9ef;
+            border-radius: 12px;
+            padding: 28px;
+        }
+
+        .card h3 {
+            font-size: 19px;
+            margin-bottom: 10px;
+            color: #182235;
+        }
+
+        .card p {
+            font-size: 15px;
+            color: #687386;
+        }
+
+        .number {
+            width: 34px;
+            height: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: #eaf2ff;
+            color: #2563eb;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+
+        /* How it works */
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .step {
+            position: relative;
+            padding: 25px;
+            border: 1px solid #e5e9ef;
+            border-radius: 12px;
+            background: white;
+        }
+
+        .step-number {
+            font-size: 13px;
+            color: #2563eb;
+            font-weight: 750;
+            margin-bottom: 15px;
+        }
+
+        .step h3 {
+            font-size: 18px;
+            margin-bottom: 9px;
+        }
+
+        .step p {
+            font-size: 14px;
+            color: #687386;
+        }
+
+        /* Data section */
+
+        .data-section {
+            background: #111827;
+            color: white;
+        }
+
+        .data-section .section-heading h2 {
+            color: white;
+        }
+
+        .data-section .section-heading p {
+            color: #aeb8c7;
+        }
+
+        .data-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .data-card {
+            border: 1px solid #2d3748;
+            background: #182233;
+            border-radius: 12px;
+            padding: 30px;
+        }
+
+        .data-card h3 {
+            margin-bottom: 12px;
+            font-size: 19px;
+        }
+
+        .data-card p {
+            color: #b4becd;
+            font-size: 15px;
+        }
+
+        .data-list {
+            margin-top: 18px;
+            padding-left: 19px;
+            color: #c0c8d5;
+            font-size: 14px;
+        }
+
+        .data-list li {
+            margin-bottom: 7px;
+        }
+
+        /* AI */
+
+        .ai-box {
+            max-width: 850px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 55px 30px;
+            border: 1px solid #dfe6f0;
+            border-radius: 15px;
+            background: #f8fafc;
+        }
+
+        .ai-box h2 {
+            font-size: 32px;
+            margin-bottom: 15px;
+            letter-spacing: -0.8px;
+        }
+
+        .ai-box p {
+            color: #657184;
+            max-width: 680px;
+            margin: 0 auto 15px;
+        }
+
+        .ai-note {
+            font-size: 13px;
+            color: #7a8595;
+            margin-top: 18px;
+        }
+
+        /* Benefits */
+
+        .benefits {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .benefit {
+            padding: 23px;
+            border: 1px solid #e5e9ef;
+            border-radius: 10px;
+        }
+
+        .benefit h3 {
+            font-size: 17px;
+            margin-bottom: 7px;
+        }
+
+        .benefit p {
+            color: #687386;
+            font-size: 14px;
+        }
+
+        /* CTA */
+
+        .cta {
+            text-align: center;
+            padding: 85px 20px;
+            background: #f5f8ff;
+        }
+
+        .cta h2 {
+            font-size: 36px;
+            letter-spacing: -1px;
+            margin-bottom: 14px;
+        }
+
+        .cta p {
+            color: #657184;
+            margin-bottom: 27px;
+        }
+
+        /* Footer */
+
+        footer {
+            background: #111827;
+            color: #aeb8c7;
+            padding: 45px 0 25px;
+        }
+
+        .footer-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 40px;
+            margin-bottom: 35px;
+        }
+
+        .footer-brand {
+            max-width: 350px;
+        }
+
+        .footer-brand .logo {
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        .footer-brand p {
+            font-size: 14px;
+        }
+
+        .footer-links {
+            display: grid;
+            grid-template-columns: repeat(2, auto);
+            gap: 10px 35px;
+            font-size: 14px;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #293344;
+            padding-top: 20px;
+            font-size: 13px;
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        /* Mobile */
+
+        @media (max-width: 800px) {
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                padding: 65px 0;
+            }
+
+            .hero h1 {
+                font-size: 42px;
+            }
+
+            .problem-grid,
+            .steps,
+            .data-grid,
+            .benefits {
+                grid-template-columns: 1fr;
+            }
+
+            .section {
+                padding: 60px 0;
+            }
+
+            .section-heading h2 {
+                font-size: 29px;
+            }
+
+            .footer-top {
+                flex-direction: column;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+            }
+        }
+    
+        .feature-intro {
+            max-width: 760px;
+        }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+        .feature-card {
+            background: #ffffff;
+            border: 1px solid #e5e9ef;
+            border-radius: 14px;
+            padding: 28px;
+            height: 100%;
+        }
+        .feature-card h3 {
+            font-size: 21px;
+            line-height: 1.3;
+            margin-bottom: 13px;
+            color: #182235;
+        }
+        .feature-card p {
+            color: #687386;
+            font-size: 15px;
+            margin-bottom: 16px;
+        }
+        .feature-card ul {
+            padding-left: 19px;
+            color: #687386;
+            font-size: 14px;
+        }
+        .feature-card li {
+            margin-bottom: 8px;
+        }
+        .feature-kicker {
+            color: #2563eb;
+            font-size: 13px;
+            font-weight: 750;
+            letter-spacing: .04em;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+        .how-ai-works {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 42px 30px;
+            border: 1px solid #dfe6f0;
+            border-radius: 15px;
+            background: #f8fafc;
+        }
+        .how-ai-works h2 {
+            font-size: 30px;
+            margin-bottom: 14px;
+            letter-spacing: -.8px;
+        }
+        .how-ai-works p {
+            color: #657184;
+            max-width: 720px;
+            margin: 0 auto 12px;
+        }
+        .closing-line {
+            font-weight: 700;
+            color: #2563eb;
+            margin-top: 18px !important;
+        }
+        @media (max-width: 800px) {
+            .feature-grid { grid-template-columns: 1fr; }
+        }
+
+        .how-hero {
+            padding: 72px 0 58px;
+            background: linear-gradient(180deg, #f7faff 0%, #ffffff 100%);
+        }
+        .how-hero h1 {
+            font-size: clamp(36px, 5vw, 54px);
+            line-height: 1.12;
+            letter-spacing: -1.8px;
+            margin: 14px 0 18px;
+            color: #111827;
+        }
+        .how-hero h1 span { color: #2563eb; }
+        .how-hero p {
+            color: #5b6676;
+            font-size: 18px;
+            max-width: 760px;
+        }
+        .feature-section { padding: 68px 0; }
+        .feature-section:nth-of-type(even) { background: #f8fafc; }
+        .feature-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.15fr) minmax(280px, .85fr);
+            gap: 34px;
+            align-items: start;
+        }
+        .feature-title {
+            font-size: 30px;
+            line-height: 1.2;
+            letter-spacing: -.8px;
+            color: #111827;
+            margin-bottom: 12px;
+        }
+        .feature-lead {
+            color: #657184;
+            font-size: 16px;
+            margin-bottom: 24px;
+            max-width: 700px;
+        }
+        .steps-list {
+            display: grid;
+            gap: 12px;
+        }
+        .how-step {
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+            background: #ffffff;
+            border: 1px solid #e5e9ef;
+            border-radius: 11px;
+            padding: 17px 19px;
+        }
+        .how-step-number {
+            flex: 0 0 34px;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #eaf2ff;
+            color: #2563eb;
+            font-weight: 750;
+            font-size: 13px;
+        }
+        .how-step h3 {
+            color: #182235;
+            font-size: 16px;
+            margin: 2px 0 4px;
+        }
+        .how-step p {
+            color: #687386;
+            font-size: 14px;
+        }
+        .prompt-panel {
+            background: #111827;
+            color: #ffffff;
+            border-radius: 14px;
+            padding: 28px;
+        }
+        .prompt-panel .panel-label {
+            color: #93b4ff;
+            text-transform: uppercase;
+            letter-spacing: .06em;
+            font-size: 12px;
+            font-weight: 750;
+            margin-bottom: 10px;
+        }
+        .prompt-panel h3 {
+            font-size: 21px;
+            margin-bottom: 12px;
+        }
+        .prompt-panel p {
+            color: #c0c8d5;
+            font-size: 14px;
+            margin-bottom: 13px;
+        }
+        .prompt-panel ul {
+            padding-left: 19px;
+            color: #c0c8d5;
+            font-size: 14px;
+        }
+        .prompt-panel li { margin-bottom: 8px; }
+        .prompt-note {
+            border-top: 1px solid #344052;
+            padding-top: 14px;
+            margin-top: 17px;
+            color: #aeb8c7;
+            font-size: 12px;
+        }
+        .common-flow {
+            max-width: 920px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 42px 30px;
+            border: 1px solid #dfe6f0;
+            border-radius: 15px;
+            background: #f8fafc;
+        }
+        .common-flow h2 {
+            font-size: 30px;
+            margin-bottom: 13px;
+            letter-spacing: -.8px;
+        }
+        .common-flow p {
+            color: #657184;
+            max-width: 760px;
+            margin: 0 auto 12px;
+        }
+        .flow-line {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 9px;
+            margin: 23px 0;
+        }
+        .flow-chip {
+            background: #eaf2ff;
+            color: #2456b8;
+            border-radius: 8px;
+            padding: 9px 13px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+        .flow-arrow { color: #8a96a8; font-weight: 700; }
+        @media (max-width: 800px) {
+            .feature-layout { grid-template-columns: 1fr; }
+            .feature-section { padding: 54px 0; }
+            .how-hero { padding: 55px 0 45px; }
+        }
+</style>
+</head>
+<body>
+
+<header>
+    <div class="container nav">
+        <a href="index.html" class="logo">Stock<span>Wise</span></a>
+        <nav class="nav-links">
+            <a href="index.html#features">Features</a>
+            <a href="#fundamental-analysis">Fundamental Analysis</a>
+            <a href="#beginners-academy">Beginners Academy</a>
+            <a href="#sector-analysis">Sector Analysis</a>
+            <a href="help.html">Help</a>
+            <a href="contact.html">Support</a>
+            <a href="https://play.google.com/store/apps/details?id=in.fairgrow.stockwise"
+               class="download-small" target="_blank" rel="noopener">Download</a>
+        </nav>
+    </div>
+</header>
+
+<section class="how-hero">
+    <div class="container">
+        <div class="hero-content">
+            <div class="eyebrow">A simple guide to getting started</div>
+            <h1>How StockWise works.<br><span>Powered by your choice of AI.</span></h1>
+            <p>
+                StockWise helps you explore company fundamentals, learn the
+                basics of the stock market and understand Indian industry
+                sectors. Choose what you want to explore, follow a few simple
+                steps and let the AI application of your choice generate the
+                explanation or report.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="feature-section" id="fundamental-analysis">
+    <div class="container feature-layout">
+        <div>
+            <div class="eyebrow">01 · Company insights</div>
+            <h2 class="feature-title">Fundamental Analysis</h2>
+            <p class="feature-lead">
+                Explore a company's financial position, business performance,
+                valuation, growth prospects and risks. You can set the analysis
+                horizon and choose how detailed or technical the explanation
+                should be.
+            </p>
+            <div class="steps-list">
+                <div class="how-step">
+                    <div class="how-step-number">1</div>
+                    <div><h3>Tap Stocks Fundamentals</h3><p>Open the Fundamental Analysis feature in the StockWise app.</p></div>
+                </div>
+                <div class="how-step">
+                    <div class="how-step-number">2</div>
+                    <div><h3>Select your stocks</h3><p>Choose one or more companies you want to understand or evaluate.</p></div>
+                </div>
+                <div class="how-step">
+                    <div class="how-step-number">3</div>
+                    <div><h3>Choose Investment Horizon</h3><p>Select the period you want the analysis to focus on.</p></div>
+                </div>
+                <div class="how-step">
+                    <div class="how-step-number">4</div>
+                    <div><h3>Choose Analysis Type</h3><p>Select Basic, Standard or Advanced, depending on the level of detail you prefer.</p></div>
+                </div>
+                <div class="how-step">
+                    <div class="how-step-number">5</div>
+                    <div><h3>Tap Analyse Fundamentals with AI</h3><p>StockWise prepares the prompt and opens the AI application available on your mobile.</p></div>
+                </div>
+            </div>
+        </div>
+        <aside class="prompt-panel">
+            <div class="panel-label">About StockWise Prompts</div>
+            <h3>A structured starting point for your AI analysis</h3>
+            <p>
+                StockWise creates a prompt based on the stocks you select,
+                your investment horizon and your chosen analysis type.
+                The prompt gives your selected AI clear instructions on
+                the areas to examine and the level of explanation expected.
+            </p>
+            <ul>
+                <li>Sets the scope and time horizon of the analysis.</li>
+                <li>Guides the AI through relevant financial and business parameters.</li>
+                <li>Adapts the depth of explanation to Basic, Standard or Advanced.</li>
+                <li>Helps organise the resulting report into a structured assessment.</li>
+            </ul>
+            <div class="prompt-note">
+                StockWise provides the prompt. The AI application you choose
+                independently generates the report. You can continue the
+                conversation with that AI and ask follow-up questions.
+            </div>
+        </aside>
+    </div>
+</section>
+
+<section class="feature-section" id="beginners-academy">
+    <div class="container feature-layout">
+        <div>
+            <div class="eyebrow">02 · Build your knowledge</div>
+            <h2 class="feature-title">Learning Academy – For Beginners</h2>
+            <p class="feature-lead">
+                If you are new to the stock market, the Learning Academy helps
+                you explore foundational topics step by step. Choose the
+                subjects you want to learn and use an AI application to
+                understand them in everyday language.
+            </p>
+            <div class="steps-list">
+                <div class="how-step">
+                    <div class="how-step-number">1</div>
+                    <div><h3>Choose your topics</h3><p>Select up to five topics from any of the six learning modules.</p></div>
+                </div>
+                <div class="how-step">
+                    <div class="how-step-number">2</div>
+                    <div><h3>Tap Learn with AI</h3><p>StockWise prepares the learning prompt and opens the AI application available on your mobile.</p></div>
+                </div>
+            </div>
+        </div>
+        <aside class="prompt-panel">
+            <div class="panel-label">About StockWise Prompts</div>
+            <h3>Learn at your own pace</h3>
+            <p>
+                StockWise combines your selected topics into a structured
+                learning prompt. It instructs your chosen AI to explain the
+                subjects clearly and in a beginner-friendly way.
+            </p>
+            <ul>
+                <li>Connects the topics you selected into a focused learning session.</li>
+                <li>Encourages clear explanations of concepts and financial terminology.</li>
+                <li>Helps you build understanding progressively, without assuming prior knowledge.</li>
+                <li>Gives you a starting point for asking the AI further questions.</li>
+            </ul>
+            <div class="prompt-note">
+                StockWise supplies the learning prompt; your chosen AI generates
+                the lesson. Ask follow-up questions in the AI conversation
+                whenever you need more clarity.
+            </div>
+        </aside>
+    </div>
+</section>
+
+<section class="feature-section" id="sector-analysis">
+    <div class="container feature-layout">
+        <div>
+            <div class="eyebrow">03 · Understand industries</div>
+            <h2 class="feature-title">Learning Academy – Sector Analysis</h2>
+            <p class="feature-lead">
+                Explore Indian sectors and understand the forces that shape
+                their performance. Sector analysis helps you look at an
+                industry as a whole before studying individual companies.
+            </p>
+            <div class="steps-list">
+                <div class="how-step">
+                    <div class="how-step-number">1</div>
+                    <div><h3>Pick a Sector</h3><p>Select the Indian industry sector you want to explore.</p></div>
+                </div>
+                <div class="how-step">
+                    <div class="how-step-number">2</div>
+                    <div><h3>Choose what you would like to do</h3><p>Select an item from the “What would you like to do?” list to define the focus of your exploration.</p></div>
+                </div>
+                <div class="how-step">
+                    <div class="how-step-number">3</div>
+                    <div><h3>Tap Learn with AI</h3><p>StockWise prepares the sector prompt and opens the AI application available on your mobile.</p></div>
+                </div>
+            </div>
+        </div>
+        <aside class="prompt-panel">
+            <div class="panel-label">About StockWise Prompts</div>
+            <h3>Explore a sector through relevant parameters</h3>
+            <p>
+                StockWise generates a specialised prompt based on the sector
+                and the activity you select. The prompt guides your chosen AI
+                to examine the subject using parameters relevant to that
+                particular industry.
+            </p>
+            <ul>
+                <li>Provides an organised framework for examining the selected sector.</li>
+                <li>Directs attention to industry structure and business economics.</li>
+                <li>Explores relevant growth drivers, competition, opportunities and risks.</li>
+                <li>Helps explain why different sectors have different financial characteristics.</li>
+            </ul>
+            <div class="prompt-note">
+                StockWise provides the sector-analysis prompt. Your selected AI
+                independently generates the analysis and explanations.
+            </div>
+        </aside>
+    </div>
+</section>
+
+<section class="section section-light">
+    <div class="container">
+        <div class="common-flow">
+            <h2>One simple process across all three features</h2>
+            <p>
+                StockWise structures the task and prepares the prompt. Your
+                preferred AI application takes it from there.
+            </p>
+            <div class="flow-line">
+                <span class="flow-chip">Choose stocks or topics</span>
+                <span class="flow-arrow">→</span>
+                <span class="flow-chip">StockWise creates the prompt</span>
+                <span class="flow-arrow">→</span>
+                <span class="flow-chip">Your chosen AI generates the response</span>
+            </div>
+            <p>
+                You remain in control of the AI platform you use and can
+                continue the conversation there to explore questions in
+                greater depth.
+            </p>
+            <p class="closing-line">
+                Learn better. Analyse smarter. Invest with greater confidence.
+            </p>
+            <div class="ai-note">
+                AI-generated explanations and analysis may contain errors and
+                should be independently evaluated. They are for educational
+                and informational purposes and are not investment advice.
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="cta">
+    <div class="container">
+        <h2>Ready to explore?</h2>
+        <p>Download StockWise and start learning about companies, markets and industries.</p>
+        <a href="https://play.google.com/store/apps/details?id=in.fairgrow.stockwise"
+           class="btn btn-primary" target="_blank" rel="noopener">Download StockWise</a>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <div class="footer-top">
+            <div class="footer-brand">
+                <div class="logo">Stock<span>Wise</span></div>
+                <p>
+                    Structured learning and analysis prompts that bring
+                    financial knowledge closer, with the help of AI platforms
+                    you choose.
+                </p>
+            </div>
+            <div class="footer-links">
+                <a href="help.html">Help Center</a>
+                <a href="disclaimer.html">Terms &amp; Conditions</a>
+                <a href="privacypolicy.html">Privacy</a>
+                <a href="refunds.html">Refunds &amp; Cancellations</a>
+                <a href="contactus.html">Support</a>
+                <a href="index.html">StockWise Home</a>
+                <a href="https://play.google.com/store/apps/details?id=in.fairgrow.stockwise"
+                   target="_blank" rel="noopener">Android Download</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div>© 2026 Fairgrow Holdings. All rights reserved.</div>
+            <div>StockWise provides structured prompts and learning tools.</div>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>
